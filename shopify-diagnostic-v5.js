@@ -54,7 +54,7 @@
           <button id="sc-close" title="Close" style="border:1px solid #e5e7eb;background:#fff;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:12px">✕</button>
         </div>
       </div>
-      <div id="sc-verdict" style="margin-top:10px;background:#f3f4f6;color:#374151;border-radius:10px;padding:10px 12px;font-weight:700">Checking… 5 seconds.</div>
+      <div id="sc-verdict" style="margin-top:10px;background:#f3f4f6;color:#374151;border-radius:10px;padding:10px 12px;font-weight:700"><div style="display:flex;align-items:center;gap:10px"><span id="sc-countdown-num" style="font-size:26px;font-weight:800;line-height:1">5</span><span>Checking the store…<br><span style="font-weight:400;font-size:12px">Waiting for LCP / long tasks to settle</span></span></div><div style="height:6px;background:#e5e7eb;border-radius:999px;margin-top:8px;overflow:hidden"><div id="sc-countdown-bar" style="height:100%;width:0%;background:#4f46e5;border-radius:999px"></div></div></div>
     </div>
     <div id="sc-body" style="padding:4px 16px 12px;overflow:auto;flex:1"><div style="color:#6b7280;padding:12px 0">Running checks…</div></div>
     <div id="sc-foot" style="flex:none;border-top:1px solid #e5e7eb;padding:10px 12px;background:#f9fafb;display:flex;gap:8px">
@@ -75,7 +75,15 @@
     panel.querySelector('#sc-min').onclick = () => { min = !min; panel.querySelector('#sc-body').style.display = min ? 'none' : ''; panel.querySelector('#sc-foot').style.display = min ? 'none' : ''; panel.style.height = min ? 'auto' : '100vh'; };
   })();
 
-  await new Promise(r => setTimeout(r, 5000));
+  // ---- Dynamic 5-4-3-2-1 countdown (was a silent 5s wait) ------------------
+  const cdNum = panel.querySelector('#sc-countdown-num');
+  const cdBar = panel.querySelector('#sc-countdown-bar');
+  for (let n = 5; n >= 1; n--) {
+    if (cdNum) cdNum.textContent = n;
+    if (cdBar) cdBar.style.width = ((5 - n) / 5 * 100) + '%';
+    await new Promise(r => setTimeout(r, 1000));
+  }
+  if (cdBar) cdBar.style.width = '100%';
   window.removeEventListener('error', onErr, true);
   window.removeEventListener('unhandledrejection', onErr);
 
