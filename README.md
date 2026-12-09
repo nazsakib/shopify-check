@@ -65,17 +65,24 @@ Open any merchant Shopify store, click the **Shopify Check** bookmark, and a ful
 The shortcut is **`sc`** — just two letters, in Chrome, Edge, Brave and Firefox. No extra app, no bookmark bar needed.
 
 ### Setup — once
-Rename the bookmark to `sc`:
-1. Right-click the **Shopify Check** bookmark → **Edit** (in Firefox: **Properties**)
-2. Name: type `sc` → Save
 
-In Firefox you can also set Keyword to `sc` in the same Properties box — same result, same typing.
+**Firefox — use a keyword (this is the one that works best)**
+1. Right-click the **Shopify Check** bookmark → **Properties**
+2. Keyword: type `sc` → Save
+3. Done — the bookmark can keep its full name.
+
+**Chrome / Edge / Brave — there is no keyword field, rename instead**
+Chrome does not have a keyword box for bookmarks, so do not look for one — rename the bookmark instead:
+1. Right-click the **Shopify Check** bookmark → **Edit** (or open Bookmark Manager with `Ctrl + Shift + O`, find it, click the three dots → **Edit**)
+2. Name: type `sc` → Save
 
 ### Use — every time
 1. Open a merchant Shopify store (product page is best)
 2. Press `Ctrl + L`, type `sc`, press `Enter`
 3. Wait 5 seconds. Read the panel — start with the red rows.
 4. Click **📋 Copy report** at the bottom to paste it straight into the ticket. There are also **💜 Copy PPLR only** and **⚡ Copy speed** buttons.
+
+**Chrome tip:** if typing `sc` and pressing `Enter` searches Google instead of running the bookmark, press the `Down` arrow once to pick the bookmark suggestion, then `Enter`. Or type `@bookmarks`, press `Tab`, type `sc`, press `Enter` — that searches bookmarks only.
 
 ### Why `sc`?
 A bookmarklet is just a bookmark — Chrome, Edge, Brave and Firefox do not give bookmarks a keyboard shortcut of their own. So the shortcut is the bookmark's name: type `sc` in the address bar and the browser finds it. Two letters is short enough to type every time, and it works the same in all four browsers, with the bookmark bar hidden.
