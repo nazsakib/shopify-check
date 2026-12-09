@@ -11,8 +11,9 @@ Open any merchant Shopify store, click the **Shopify Check** bookmark, and a ful
 ## What it checks
 
 ### 1. 🛍️ Product details — first
-- Product name, ID, handle, vendor, type and tags
-- Price, compare-at price, available / sold out
+- Product name (big, readable), ID, handle, vendor, type — one labelled row each
+- Big price with compare-at struck through, availability, variants, images
+- Tags as chips — first 8 shown, the rest behind “Show all tags”
 - Variants, variant options, images
 - Selected variant from `?variant=` — price, stock, availability
 

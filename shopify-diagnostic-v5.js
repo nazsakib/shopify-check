@@ -112,15 +112,17 @@
   const prOk = (t, d, f) => prodItems.push({ s: 'ok', t, d, f: f || '' });
   const prWarn = (t, d, f) => prodItems.push({ s: 'warn', t, d, f: f || '' });
   const prFail = (t, d, f) => prodItems.push({ s: 'fail', t, d, f: f || '' });
-  let productInfo = '', productTitle = '', productId = '';
+  let productInfo = '', productTitle = '', productId = '', productData = null;
   if (productHandle) {
     try {
       const p = await (await fetch('/products/' + productHandle + '.js')).json();
       productTitle = p.title || ''; productId = String(p.id || '');
       const price = (p.price / 100).toLocaleString();
       const compare = p.compare_at_price ? (p.compare_at_price / 100).toLocaleString() : '';
-      productInfo = `${p.title} — ID ${p.id}, ${p.variants?.length || '?'} variant(s), price ${price} ${S.currency?.active || ''}${compare ? ' (was ' + compare + ')' : ''}`;
-      prOk('Product', `${p.title}\nID: ${p.id}  •  Handle: ${p.handle}\nVendor: ${p.vendor || '-'}  •  Type: ${p.type || '-'}\nPrice: ${price} ${S.currency?.active || ''}${compare ? '  •  Compare at: ' + compare : ''}\nAvailable: ${p.available ? 'Yes' : 'No'}  •  Variants: ${p.variants?.length || '?'}  •  Images: ${p.images?.length || '?'}\nTags: ${(p.tags || []).join(', ') || '-'}`, '');
+      const cur = S.currency?.active || '';
+      productData = { title: p.title || '', id: String(p.id || ''), handle: p.handle || '', vendor: p.vendor || '-', type: p.type || '-', price, compare, currency: cur, available: !!p.available, variants: p.variants?.length || 0, images: p.images?.length || 0, tags: p.tags || [] };
+      productInfo = `${p.title} — ID ${p.id}, ${p.variants?.length || '?'} variant(s), price ${price} ${cur}${compare ? ' (was ' + compare + ' ' + cur + ')' : ''}`;
+      prOk('Product', `${p.title}\nID: ${p.id}  •  Handle: ${p.handle}\nVendor: ${p.vendor || '-'}  •  Type: ${p.type || '-'}\nPrice: ${price} ${cur}${compare ? '  •  Compare at: ' + compare + ' ' + cur : ''}\nAvailable: ${p.available ? 'Yes' : 'No'}  •  Variants: ${p.variants?.length || '?'}  •  Images: ${p.images?.length || '?'}\nTags: ${(p.tags || []).join(', ') || '-'}`, '');
       const opts = (p.options || []).map(o => `${o.name}: ${(o.values || []).join(', ')}`).join('\n');
       if (opts) prOk('Product options (variants)', opts, '');
       if (variantParam) {
@@ -301,13 +303,32 @@
         <div style="font-weight:700">${iconFor(it.s)} ${esc(it.t)}</div>
         <button data-copy-row="${prefix}:${idx}" title="Copy this row" style="flex:none;border:1px solid #d1d5db;background:#fff;border-radius:8px;padding:3px 8px;cursor:pointer;font-size:12px">📋 Copy</button>
       </div>
-      <div style="white-space:pre-wrap;word-break:break-word;color:#374151;margin-top:2px">${esc(it.d)}</div>
+      <div style="white-space:pre-wrap;word-break:break-word;color:#111827;margin-top:4px;font-size:14px;line-height:1.6">${esc(it.d)}</div>
       ${it.f ? `<div style="color:#111;margin-top:6px"><b>What to do:</b> ${esc(it.f)}</div>` : ''}
     </div>`;
   const thirdParty = scripts.filter(s => !/shopifycdn|shopify\.com|google|gstatic|facebook\.net/.test(s));
   const pplrReport = `ZEPTO PPLR CHECK — ${location.href}\n${new Date().toLocaleString()}\nStore: ${storeName}\nTheme: ${themeName}\nProduct: ${productInfo || 'No product on this page'}\n` + pplrItems.map(i => `${iconFor(i.s)} ${i.t}: ${i.d}${i.f ? ' | What to do: ' + i.f : ''}`).join('\n');
   const perfReport = `SPEED CHECK — ${location.href}\nScore: ${score}/100 (Grade ${grade}) — rough Lighthouse-style score, not Google's official number\n${timeline}\n\nWhat is causing it:\n${causes.join('\n')}\n\nSlowest files:\n${slowest.map(r => `${sec(r.duration)} — ${r.name}`).join('\n')}\n\nLargest files:\n${largest.map(r => `${kb(r.transferSize || 0)} — ${r.name}`).join('\n')}\n\nBy type:\n${Object.entries(byType).map(([k, v]) => `${k}: ${v.n} files, ${kb(v.size)}`).join('\n')}`;
   const fullReport = `SHOPIFY CHECK v5 — ${location.href}\n${new Date().toLocaleString()}\nStore: ${storeName}\nTheme: ${themeName}\nPage: ${pageType}\nProduct: ${productInfo || '—'}\n${verdict.icon} ${verdict.text}\n\n--- PRODUCT ---\n${prodItems.map(i => `${iconFor(i.s)} ${i.t}: ${i.d}`).join('\n')}\n\n--- ZEPTO PPLR ---\n${pplrItems.map(i => `${iconFor(i.s)} ${i.t}: ${i.d}${i.f ? ' | What to do: ' + i.f : ''}`).join('\n')}\n\n--- SPEED ---\n${perfReport}\n\n--- STORE / ERRORS ---\n${allItems.map(i => `${iconFor(i.s)} ${i.t}: ${i.d}${i.f ? ' | What to do: ' + i.f : ''}`).join('\n')}\n\nAll third-party scripts:\n${thirdParty.join('\n') || '(none)'}`;
+
+  // ---- Readable product card (replaces the old wall-of-text Product row) ----
+  // Big title, one labelled row per fact, big price, tags as chips.
+  const kv = (label, value) => `<div style="display:flex;gap:10px;padding:7px 0;border-top:1px solid #e5e7eb"><div style="flex:none;width:92px;font-size:11px;font-weight:700;letter-spacing:.04em;color:#6b7280;text-transform:uppercase;padding-top:2px">${label}</div><div style="flex:1;font-size:14px;line-height:1.5;color:#111827;word-break:break-word">${value}</div></div>`;
+  const tagChip = (t) => `<span style="display:inline-block;background:#fff;border:1px solid #d1d5db;border-radius:999px;padding:4px 10px;margin:0 6px 6px 0;font-size:13px;color:#111827">${esc(t)}</span>`;
+  const productCardHtml = productData ? `
+    <div style="border:1px solid #bbf7d0;background:#fff;border-radius:12px;padding:12px 14px;margin:8px 0">
+      <div style="font-size:17px;font-weight:800;line-height:1.35;color:#111827">${esc(productData.title)}</div>
+      <div style="margin-top:10px;font-size:18px;font-weight:800;color:#111827">${esc(productData.price)} ${esc(productData.currency)}${productData.compare ? ` <span style="font-size:14px;font-weight:400;color:#6b7280;text-decoration:line-through;margin-left:8px">${esc(productData.compare)} ${esc(productData.currency)}</span>` : ''}</div>
+      <div style="margin-top:2px;font-size:13px;color:${productData.available ? '#059669' : '#dc2626'};font-weight:700">${productData.available ? '✅ Available' : '❌ Not available'} &nbsp;•&nbsp; ${productData.variants} variant(s) &nbsp;•&nbsp; ${productData.images} image(s)</div>
+      <div style="margin-top:6px">
+        ${kv('ID', esc(productData.id))}
+        ${kv('Handle', esc(productData.handle))}
+        ${kv('Vendor', esc(productData.vendor))}
+        ${kv('Type', esc(productData.type))}
+      </div>
+      ${productData.tags.length ? `<div style="margin-top:10px"><div style="font-size:11px;font-weight:700;letter-spacing:.04em;color:#6b7280;text-transform:uppercase;margin-bottom:6px">Tags (${productData.tags.length})</div><div>${productData.tags.slice(0, 8).map(tagChip).join('')}</div>${productData.tags.length > 8 ? `<details style="margin-top:2px"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:#4f46e5">Show all ${productData.tags.length} tags</summary><div style="margin-top:8px">${productData.tags.slice(8).map(tagChip).join('')}</div></details>` : ''}</div>` : ''}
+    </div>` : '';
+  const prodRowsHtml = prodItems.map((it, i) => it.t === 'Product' ? '' : rowHtml(it, i, 'prod')).join('');
 
   const body = panel.querySelector('#sc-body');
   body.innerHTML = `
@@ -326,7 +347,8 @@
     <div style="margin-top:6px;border:2px solid #86efac;background:#f0fdf4;border-radius:14px;padding:12px">
       <div style="font-weight:800;font-size:15px;color:#166534">🛍️ Product details</div>
       <div style="color:#15803d;font-size:12px;margin-top:2px">Top section — this is the product the merchant is asking about.</div>
-      ${prodItems.map((it, i) => rowHtml(it, i, 'prod')).join('')}
+      ${productCardHtml}
+      ${prodRowsHtml}
     </div>
 
     <div style="margin-top:12px;border:2px solid #c7d2fe;background:#eef2ff;border-radius:14px;padding:12px">
