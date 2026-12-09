@@ -79,7 +79,7 @@ Chrome does not have a keyword box for bookmarks, so do not look for one — ren
 ### Use — every time
 1. Open a merchant Shopify store (product page is best)
 2. Press `Ctrl + L`, type `sc`, press `Enter`
-3. Watch the 5-4-3-2-1 countdown, then read the panel — start with the red rows.
+3. A big 5-4-3-2-1 countdown appears in the centre of the screen. When it finishes, it disappears and the panel shows the results — start with the red rows.
 4. Click **📋 Copy report** at the bottom to paste it straight into the ticket. There are also **💜 Copy PPLR only** and **⚡ Copy speed** buttons.
 
 **Chrome tip:** if typing `sc` and pressing `Enter` searches Google instead of running the bookmark, press the `Down` arrow once to pick the bookmark suggestion, then `Enter`. Or type `@bookmarks`, press `Tab`, type `sc`, press `Enter` — that searches bookmarks only.
@@ -90,7 +90,7 @@ A bookmarklet is just a bookmark — Chrome, Edge, Brave and Firefox do not give
 ## Use — 1 click, every time
 1. Open a merchant Shopify store (product page is best)
 2. Press `Ctrl + L`, type `sc`, press `Enter` — or click **sc** in your bookmarks bar, if you keep it showing
-3. Watch the 5-4-3-2-1 countdown, then read the panel — start with the red rows.
+3. A big 5-4-3-2-1 countdown appears in the centre of the screen. When it finishes, it disappears and the panel shows the results — start with the red rows.
 4. Click **📋 Copy report** at the bottom to paste it straight into the ticket. There are also **💜 Copy PPLR only** and **⚡ Copy speed** buttons.
 
 ## How it works
