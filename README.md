@@ -99,12 +99,12 @@ A bookmarklet is just a bookmark — Chrome, Edge, Brave and Firefox do not give
 The bookmark is tiny (~282 characters). It only loads the full script from this repo via jsDelivr:
 
 ```
-https://cdn.jsdelivr.net/gh/nazsakib/shopify-check@main/shopify-diagnostic-v5.js
+https://cdn.jsdelivr.net/gh/nazsakib/shopify-check@6ac1548d837b79253c391be4364fdbad243d8db8/shopify-diagnostic-v5.js
 ```
 
 The full check is in [`shopify-diagnostic-v5.js`](shopify-diagnostic-v5.js). It runs only in your browser tab, only reads the page, and changes nothing on the store.
 
-When the script is updated here, everyone gets the new version automatically. No reinstall, no per-browser extension.
+The loader is pinned to a specific commit (6ac1548d) because jsDelivr caches @main for hours and would keep serving the old script after an update. When the script is updated here, update the loader URL in loader-bookmarklet.txt and drag-to-install.html to the new commit, then re-drag the bookmark once.
 
 ## Files in this repo
 
