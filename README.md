@@ -60,31 +60,29 @@ Open any merchant Shopify store, click the **Shopify Check** bookmark, and a ful
 3. Name: `Shopify Check`
 4. URL: paste the text from [`loader-bookmarklet.txt`](loader-bookmarklet.txt)
 
-## Shortcut — no typing at all
+## Shortcut — type `sc` in any browser
 
-Browsers do not let a bookmark have its own keyboard shortcut, so the shortcut is done in two parts. Pick the one for your browser — the Windows one is the fastest.
+The shortcut is **`sc`** — just two letters, in Chrome, Edge, Brave and Firefox. No extra app, no bookmark bar needed.
 
-### Windows — press `Ctrl + Alt + S` (recommended)
-1. Install AutoHotkey v2 (free) from https://www.autohotkey.com/
-2. Double-click [`shopify-check-shortcut.ahk`](shopify-check-shortcut.ahk) in this repo to run it. It stays in your system tray.
-3. On any merchant store, press **`Ctrl + Alt + S`**. It opens the address bar, types the bookmark name, picks it, and runs it. No typing, no bookmark bar.
-4. Optional: to run it on every Windows start, put a copy of the `.ahk` file in your Startup folder (press `Win + R`, type `shell:startup`, Enter, paste the file there).
-5. To change the keys, edit the `^!s::` line in the file (`^` = Ctrl, `!` = Alt, `+` = Shift, `#` = Win — e.g. `^+s` is Ctrl+Shift+S), then double-click the file again.
+### Setup — once
+Rename the bookmark to `sc`:
+1. Right-click the **Shopify Check** bookmark → **Edit** (in Firefox: **Properties**)
+2. Name: type `sc` → Save
 
-### Firefox — type `sc` instead of the full name
-1. Right-click the **Shopify Check** bookmark → **Properties**
-2. Keyword: type `sc` → Save
-3. On any store, press `Ctrl + L`, type `sc`, press `Enter`.
+In Firefox you can also set Keyword to `sc` in the same Properties box — same result, same typing.
 
-### Chrome / Edge / Brave — type one letter
-Rename the bookmark to just `s` (right-click it → Edit → Name: `s`). Then on any store, press `Ctrl + L`, type `s`, press `Enter`.
+### Use — every time
+1. Open a merchant Shopify store (product page is best)
+2. Press `Ctrl + L`, type `sc`, press `Enter`
+3. Wait 5 seconds. Read the panel — start with the red rows.
+4. Click **📋 Copy report** at the bottom to paste it straight into the ticket. There are also **💜 Copy PPLR only** and **⚡ Copy speed** buttons.
 
-### Why you have to type the name at all
-A bookmarklet is just a bookmark — Chrome, Edge, Brave and Firefox do not give bookmarks a keyboard shortcut of their own. That is why the Windows shortcut above uses AutoHotkey to press the keys for you, and why Firefox has the keyword trick. The bookmark bar can stay hidden in all cases.
+### Why `sc`?
+A bookmarklet is just a bookmark — Chrome, Edge, Brave and Firefox do not give bookmarks a keyboard shortcut of their own. So the shortcut is the bookmark's name: type `sc` in the address bar and the browser finds it. Two letters is short enough to type every time, and it works the same in all four browsers, with the bookmark bar hidden.
 
 ## Use — 1 click, every time
 1. Open a merchant Shopify store (product page is best)
-2. Press **`Ctrl + Alt + S`** (Windows, with the shortcut file running), or click **Shopify Check** in your bookmarks bar, or press `Ctrl + L`, type `Shopify Check`, `Enter`
+2. Press `Ctrl + L`, type `sc`, press `Enter` — or click **sc** in your bookmarks bar, if you keep it showing
 3. Wait 5 seconds. Read the panel — start with the red rows.
 4. Click **📋 Copy report** at the bottom to paste it straight into the ticket. There are also **💜 Copy PPLR only** and **⚡ Copy speed** buttons.
 
@@ -107,7 +105,6 @@ When the script is updated here, everyone gets the new version automatically. No
 | `shopify-diagnostic-v5.js` | The full check (v5) — Product first, PPLR, speed, errors |
 | `loader-bookmarklet.txt` | The short bookmark code that loads the script |
 | `drag-to-install.html` | Open in any browser, drag the button to your bookmarks bar |
-| `shopify-check-shortcut.ahk` | Windows shortcut — press Ctrl+Alt+S to run the check, no typing |
 | `README.md` | This file |
 
 ## For developers
