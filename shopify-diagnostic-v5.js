@@ -133,7 +133,7 @@
       if (!p.available) prWarn('Product availability', 'Product is marked unavailable (all variants sold out or draft).', 'Check inventory / status in Shopify admin. PPLR options will still show, but Add to Cart will fail.');
     } catch (e) { prFail('Product', 'Could not load product JSON for /products/' + productHandle + ' — ' + e.message, 'Check the product handle / URL. Try on the live product page.'); }
   } else {
-    prWarn('No product on this page', pageType + ' — ' + location.pathname + '\nProduct details only show on a product page.', 'Re-run this script on the exact product page the merchant is reporting. Store / theme are below in Quick Copy.');
+    prWarn('No product on this page', pageType + ' — ' + location.pathname + '\nProduct details only show on a product page.', 'Re-run this script on the exact product page the merchant is reporting. Store / theme are at the top of Product details.');
     prOk('Store', storeName, '');
     prOk('Theme', themeName, '');
   }
@@ -346,7 +346,10 @@
 
     <div style="margin-top:6px;border:2px solid #86efac;background:#f0fdf4;border-radius:14px;padding:12px">
       <div style="font-weight:800;font-size:15px;color:#166534">🛍️ Product details</div>
-      <div style="color:#15803d;font-size:12px;margin-top:2px">Top section — this is the product the merchant is asking about.</div>
+      <div style="border:1px solid #d1d5db;background:#fff;border-radius:12px;padding:4px 14px 10px;margin:8px 0">
+        ${kv('Store', esc(storeName))}
+        ${kv('Theme', esc(themeName))}
+      </div>
       ${productCardHtml}
       ${prodRowsHtml}
     </div>
@@ -363,7 +366,6 @@
         <div style="font-weight:800;font-size:15px;color:#0c4a6e">⚡ Loading time — Lighthouse-type</div>
         <div style="font-weight:800;font-size:22px;color:${gradeColor}">${score}<span style="font-size:13px;color:#64748b">/100 • ${grade}</span></div>
       </div>
-      <div style="color:#075985;font-size:12px;margin-top:2px">Rough score to rank causes — not Google's official Lighthouse number. Run on the same page twice, the score can move a little.</div>
       ${perfItems.map((it, i) => rowHtml(it, i, 'perf')).join('')}
       <details style="margin:8px 0;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;background:#fff">
         <summary style="cursor:pointer;font-weight:700">🐢 Slowest 8 files — click to open</summary>
