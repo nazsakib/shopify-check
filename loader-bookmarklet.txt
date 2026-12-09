@@ -1,0 +1,1 @@
+javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/nazsakib/shopify-check@main/shopify-diagnostic-v5.js';s.onerror=function(){alert('Shopify Check could not load. Check your internet, then try again.')};document.body.appendChild(s)})();

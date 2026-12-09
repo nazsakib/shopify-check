@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Check — Drag to install</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 620px; margin: 40px auto; padding: 0 20px; color: #111; line-height: 1.5; }
+  h1 { font-size: 24px; }
+  .drag { display: inline-block; background: #111827; color: #fff; padding: 18px 28px; border-radius: 14px; font-size: 18px; font-weight: 800; text-decoration: none; margin: 16px 0; cursor: grab; }
+  .drag:active { cursor: grabbing; }
+  ol li { margin: 8px 0; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 6px; }
+  .note { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+</style>
+</head>
+<body>
+  <h1>🔍 Shopify Check — install in 5 seconds</h1>
+  <p>Works in <b>Chrome, Edge, Brave and Firefox</b> — same bookmark, no extension, no console.</p>
+
+  <p><b>Step 1 — show your bookmarks bar</b> (once): press <code>Ctrl + Shift + B</code> in any of those browsers.</p>
+
+  <p><b>Step 2 — drag this button to your bookmarks bar:</b></p>
+
+  <a class="drag" href="javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/nazsakib/shopify-check@main/shopify-diagnostic-v5.js';s.onerror=function(){alert('Shopify Check could not load. Check your internet, then try again.')};document.body.appendChild(s)})();">🔍 Shopify Check</a>
+
+  <p><b>Step 3 — use it:</b> open any merchant Shopify store, click <b>Shopify Check</b> in your bookmarks bar. The full-height panel opens. That's it.</p>
+
+  <div class="note">
+    <b>Why this works everywhere:</b> the bookmark is tiny — it only loads the full v5 script from the web. When I update v5, everyone gets the new version automatically. No reinstall, no per-browser extension.
+    <br><br>
+    If dragging does not work in your browser: right-click your bookmarks bar → Add page → Name: <code>Shopify Check</code> → URL: paste the text from <code>loader-bookmarklet.txt</code>.
+  </div>
+
+  <h2>What it checks</h2>
+  <ol>
+    <li>Product details at the top</li>
+    <li>Zepto Product Personalizer (PPLR) — script, options, live preview, cart properties</li>
+    <li>Loading time — Lighthouse-type score, slowest scripts, what is causing it</li>
+    <li>Store &amp; errors — broken files, JS errors, warnings</li>
+  </ol>
+</body>
+</html>
